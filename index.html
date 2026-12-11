@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exclusive Track Showcase • 50% Off Client Offer</title>
+  <style>
+    :root {
+      --bg: #090b10;
+      --card: #121622;
+      --card-2: #171c2b;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --accent: #6366f1;
+      --accent-2: #ec4899;
+      --green: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(99, 102, 241, 0.18), transparent 40%),
+        radial-gradient(circle at 85% 15%, rgba(236, 72, 153, 0.14), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 32px 16px 60px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(145deg, rgba(23, 28, 43, 0.95), rgba(14, 17, 27, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.22), transparent 70%);
+      pointer-events: none;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .pill-offer {
+      background: var(--gold-soft);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .pill-stream {
+      background: rgba(34, 197, 94, 0.12);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+
+    .hero h1 {
+      font-size: clamp(24px, 4vw, 34px);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+      max-width: 680px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .stat-val.gold {
+      color: #fbbf24;
+    }
+
+    /* Track Card */
+    .track-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .track-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(99, 102, 241, 0.5);
+    }
+
+    .track-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .track-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cover-badge {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 18px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .track-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      text-transform: capitalize;
+    }
+
+    .track-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .price-area {
+      text-align: right;
+    }
+
+    .strike {
+      text-decoration: line-through;
+      color: var(--muted);
+      font-size: 14px;
+      margin-right: 6px;
+    }
+
+    .save-badge {
+      background: rgba(239, 68, 68, 0.18);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .final-price {
+      display: block;
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--green);
+      margin-top: 3px;
+    }
+
+    /* Stream Bar */
+    .player-bar {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .play-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--gold), #ea580c);
+      color: #090b10;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform 0.15s ease;
+    }
+
+    .play-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .stream-info {
+      flex: 1;
+      min-width: 160px;
+    }
+
+    .stream-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .stream-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Card Footer */
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .foot-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .shield-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .stream-link {
+      color: #fbbf24;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      text-decoration: none;
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .stream-link:hover {
+      background: rgba(245, 158, 11, 0.18);
+    }
+
+    .select-btn {
+      background: linear-gradient(135deg, var(--accent), #4f46e5);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .select-btn:hover {
+      filter: brightness(1.1);
+    }
+
+    .select-btn.selected {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+    }
+
+    /* Summary Box */
+    .summary-box {
+      background: linear-gradient(145deg, #151b2c, #101420);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 22px;
+      padding: 24px;
+      margin-top: 24px;
+    }
+
+    .summary-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #fbbf24;
+      margin-bottom: 8px;
+    }
+
+    .summary-text {
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.65;
+    }
+
+    .status-msg {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      color: #bbf7d0;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 640px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .price-area {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body oncontextmenu="return false;">
+  <div class="wrap">
+    <section class="hero">
+      <div class="pill-row">
+        <span class="pill pill-offer">LIMITED 50% OFF OFFER</span>
+        <span class="pill pill-stream">AUDIOMACK STREAM PREVIEW • NO DOWNLOAD</span>
+      </div>
+      <h1>Exclusive Original Track Showcase</h1>
+      <p>
+        Yahan aap teeno original tracks ka preview Audiomack par sun sakte hain. Har track ka standard price
+        <strong>₹4,000</strong> hai, jo abhi <strong>50% off</strong> ke saath sirf <strong>₹2,000</strong> mein uplabdh hai.
+        Payment complete hone ke baad final master file send kar di jayegi.
+      </p>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Regular Price / Track</div>
+          <div class="stat-val">₹4,000</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Special Offer (50% Off)</div>
+          <div class="stat-val gold">₹2,000 / Track</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">All 3 Tracks Bundle</div>
+          <div class="stat-val">₹6,000 <span style="font-size:12px;color:#94a3b8;font-weight:500;">(Save ₹6,000)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="tracks-container"></div>
+
+    <section class="summary-box" id="summary-section">
+      <div class="summary-title">Order & Delivery Process</div>
+      <p class="summary-text">
+        Kisi bhi track ke samne <strong>Select Track (₹2,000)</strong> par click karein ya neeche diye gaye summary
+        ke hisaab se apna selection confirm karein. Full high-quality track sirf payment confirmation ke baad deliver kiya jayega.
+      </p>
+      <div class="status-msg" id="selected-status">
+        Abhi koi track select nahi kiya gaya hai. Kisi bhi gaane ka <strong>Select Track</strong> button dabayein.
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const TRACKS = [
+      {
+        id: 1,
+        code: "01",
+        title: "Ishq ka thikana",
+        meta: "Original Track • Audiomack Preview",
+        originalPrice: 4000,
+        offerPrice: 2000,
+        audiomackUrl: "https://audiomack.com/aiin20seconds/song/ishq-ka-thikana-1?share-user-id=248248733"
+      },
+      {
+        id: 2,
+        code: "02",
+        title: "Ishq ka maqbara",
+        meta: "Original Track • Audiomack Preview",
+        originalPrice: 4000,
+        offerPrice: 2000,
+        audiomackUrl: "https://audiomack.com/aiin20seconds/song/ishq-ka-maqbara-1?share-user-id=248248733"
+      },
+      {
+        id: 3,
+        code: "03",
+        title: "Kaanch sa dil",
+        meta: "Original Track • Audiomack Preview",
+        originalPrice: 4000,
+        offerPrice: 2000,
+        audiomackUrl: "https://audiomack.com/aiin20seconds/song/kanch-sa-dil-1?share-user-id=248248733"
+      }
+    ];
+
+    const container = document.getElementById("tracks-container");
+    const statusBox = document.getElementById("selected-status");
+    const selectedTracks = new Map();
+
+    function openTrackStream(trackId) {
+      const track = TRACKS.find(t => t.id === trackId);
+      if (track && track.audiomackUrl) {
+        window.open(track.audiomackUrl, "_blank", "noopener,noreferrer");
+      }
+    }
+
+    function toggleSelect(trackId) {
+      const track = TRACKS.find(t => t.id === trackId);
+      const btn = document.getElementById(`select-btn-${trackId}`);
+      if (!track || !btn) return;
+
+      if (selectedTracks.has(trackId)) {
+        selectedTracks.delete(trackId);
+        btn.classList.remove("selected");
+        btn.textContent = "Select Track (₹2,000)";
+      } else {
+        selectedTracks.set(trackId, track);
+        btn.classList.add("selected");
+        btn.textContent = "Selected ✓";
+      }
+
+      updateSummary();
+    }
+
+    function updateSummary() {
+      if (selectedTracks.size === 0) {
+        statusBox.innerHTML =
+          "Abhi koi track select nahi kiya gaya hai. Kisi bhi gaane ka <strong>Select Track</strong> button dabayein.";
+        return;
+      }
+
+      const items = Array.from(selectedTracks.values());
+      const total = items.reduce((sum, item) => sum + item.offerPrice, 0);
+      const names = items.map(item => item.title).join(", ");
+
+      statusBox.innerHTML =
+        `<strong>Selected Tracks (${items.length}):</strong> ${names}<br>` +
+        `<strong>Total Offer Amount:</strong> ₹${total.toLocaleString("en-IN")}`;
+    }
+
+    function renderTracks() {
+      container.innerHTML = TRACKS.map(track => `
+        <article class="track-card" id="card-${track.id}">
+          <div class="track-head">
+            <div class="track-meta-left">
+              <div class="cover-badge">${track.code}</div>
+              <div>
+                <div class="track-title">${track.title}</div>
+                <div class="track-sub">${track.meta}</div>
+              </div>
+            </div>
+            <div class="price-area">
+              <span class="strike">₹${track.originalPrice.toLocaleString("en-IN")}</span>
+              <span class="save-badge">50% OFF</span>
+              <span class="final-price">₹${track.offerPrice.toLocaleString("en-IN")}</span>
+            </div>
+          </div>
+
+          <div class="player-bar">
+            <button class="play-btn" onclick="openTrackStream(${track.id})" aria-label="Listen ${track.title} on Audiomack">▶</button>
+            <div class="stream-info">
+              <div class="stream-label">Stream Preview on Audiomack</div>
+              <div class="stream-sub">Play button ya link par click karke track sunein</div>
+            </div>
+            <a class="stream-link" href="${track.audiomackUrl}" target="_blank" rel="noopener noreferrer">Open on Audiomack ↗</a>
+          </div>
+
+          <div class="card-foot">
+            <span class="shield-note">Download blocked • Full file after payment</span>
+            <div class="foot-actions">
+              <button class="select-btn" id="select-btn-${track.id}" onclick="toggleSelect(${track.id})">
+                Select Track (₹2,000)
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    renderTracks();
+  </script>
+</body>
+</html>
